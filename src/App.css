@@ -1,0 +1,803 @@
+/* ===========================
+   GLOBAL
+=========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(
+    -45deg,
+    #4f46e5,
+    #7c3aed,
+    #9333ea,
+    #2563eb
+  );
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===========================
+   BACKGROUND ANIMATION
+=========================== */
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ===========================
+   MAIN CONTAINER
+=========================== */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+/* ===========================
+   GLASS CARD
+=========================== */
+
+.wizard-card {
+  width: 100%;
+  max-width: 620px;
+  padding: 35px;
+
+  background: rgba(255, 255, 255, 0.16);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+  overflow: hidden;
+
+  animation: fadeUp 0.6s ease;
+}
+
+@supports (
+  (backdrop-filter: blur(15px)) or
+  (-webkit-backdrop-filter: blur(15px))
+) {
+  .wizard-card {
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+  }
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  80% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ===========================
+   HEADING
+=========================== */
+
+h1 {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+  font-size: 34px;
+  letter-spacing: 1px;
+}
+
+/* ===========================
+   PROGRESS BAR
+=========================== */
+
+.progress-container {
+  margin-bottom: 30px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: white;
+
+  margin-bottom: 10px;
+
+  font-weight: 600;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+
+  background: rgba(255, 255, 255, 0.25);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #22c55e,
+    #10b981
+  );
+
+  transition: width 0.5s ease;
+}
+
+.step-indicator {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.circle {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  background: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-weight: bold;
+
+  color: #4f46e5;
+
+  transition: 0.4s ease;
+}
+
+.circle.active {
+  background: #22c55e;
+  color: white;
+  transform: scale(1.08);
+
+  box-shadow:
+    0 0 0 5px rgba(34, 197, 94, 0.2);
+}
+
+/* ===========================
+   FORM
+=========================== */
+
+.step-form {
+  animation: fade 0.4s ease;
+}
+
+.step-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: white;
+
+  margin-bottom: 28px;
+}
+
+.step-icon {
+  font-size: 24px;
+}
+
+.step-title h2 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.step-title p {
+  margin-top: 4px;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 14px;
+}
+
+/* ===========================
+   FLOATING INPUT
+=========================== */
+
+.floating-group {
+  position: relative;
+
+  margin-bottom: 6px;
+}
+
+.floating-group input {
+  width: 100%;
+
+  height: 58px;
+
+  padding: 20px 55px 7px 18px;
+
+  border: 2px solid transparent;
+
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  color: #111827;
+
+  font-size: 16px;
+
+  outline: none;
+
+  transition:
+    border 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.floating-group input:hover {
+  background: white;
+}
+
+.floating-group input:focus {
+  border-color: #a78bfa;
+
+  box-shadow:
+    0 0 0 4px rgba(167, 139, 250, 0.2);
+
+  transform: translateY(-1px);
+}
+
+.floating-group label {
+  position: absolute;
+
+  left: 18px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #6b7280;
+
+  font-size: 15px;
+
+  pointer-events: none;
+
+  transition:
+    top 0.2s ease,
+    font-size 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Floating label when focused or filled */
+
+.floating-group input:focus + label,
+.floating-group input:not(:placeholder-shown) + label {
+  top: 10px;
+
+  transform: none;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  color: #6d28d9;
+}
+
+/* ===========================
+   EMAIL ICON
+=========================== */
+
+.field-icon {
+  position: absolute;
+
+  right: 18px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #6b7280;
+
+  pointer-events: none;
+
+  font-size: 19px;
+}
+
+/* ===========================
+   VALIDATION ICON
+=========================== */
+
+.valid-icon {
+  position: absolute;
+
+  right: 18px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #22c55e;
+
+  font-size: 18px;
+
+  pointer-events: none;
+}
+
+.password-valid-icon {
+  right: 52px;
+}
+
+/* ===========================
+   PASSWORD
+=========================== */
+
+.password-group {
+  position: relative;
+}
+
+.password-group input {
+  padding-right: 90px;
+}
+
+/* ===========================
+   PASSWORD TOGGLE
+=========================== */
+
+.password-toggle {
+  position: absolute;
+
+  right: 14px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 34px;
+  height: 34px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #6b7280;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 10;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: #4f46e5;
+
+  background: rgba(79, 70, 229, 0.08);
+
+  transform: translateY(-50%) scale(1.05);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #8b5cf6;
+}
+
+/* Make sure icon never blocks click */
+
+.password-toggle svg {
+  pointer-events: none;
+}
+
+/* ===========================
+   PASSWORD HINT
+=========================== */
+
+.password-hint {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 8px;
+
+  margin-bottom: 18px;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 13px;
+}
+
+.password-hint svg {
+  font-size: 12px;
+}
+
+/* ===========================
+   ERROR
+=========================== */
+
+.error {
+  margin: 7px 0 17px 3px;
+
+  color: #ffe0e0;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  animation: fade 0.2s ease;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.buttons {
+  display: flex;
+
+  gap: 15px;
+
+  margin-top: 28px;
+}
+
+.next-btn,
+.back-btn {
+  flex: 1;
+
+  min-height: 50px;
+
+  padding: 14px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.next-btn {
+  background: linear-gradient(
+    135deg,
+    #22c55e,
+    #16a34a
+  );
+
+  color: white;
+}
+
+.next-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 25px rgba(34, 197, 94, 0.35);
+}
+
+.next-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.next-btn:disabled {
+  background: #9ca3af;
+
+  color: #e5e7eb;
+
+  cursor: not-allowed;
+
+  opacity: 0.7;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.2);
+
+  color: white;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ===========================
+   REVIEW
+=========================== */
+
+.review {
+  background: rgba(255, 255, 255, 0.2);
+
+  padding: 22px;
+
+  border-radius: 15px;
+
+  color: white;
+
+  line-height: 2;
+}
+
+.review p {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+  padding: 6px 0;
+}
+
+.review p:last-child {
+  border-bottom: none;
+}
+
+/* ===========================
+   STEP THREE
+=========================== */
+
+.step-three {
+  animation: fadeUp 0.5s ease;
+}
+
+.review-card {
+  margin-top: 20px;
+
+  padding: 20px;
+
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.review-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 16px 0;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-icon {
+  width: 45px;
+  height: 45px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.2);
+
+  color: white;
+
+  padding: 12px;
+}
+
+.review-item h4 {
+  color: white;
+
+  margin-bottom: 4px;
+
+  font-size: 15px;
+}
+
+.review-item p {
+  color: #f3f4f6;
+
+  font-size: 16px;
+
+  word-break: break-word;
+}
+
+/* ===========================
+   SUCCESS
+=========================== */
+
+.success {
+  text-align: center;
+
+  color: white;
+
+  padding: 30px;
+
+  animation: fadeUp 0.6s ease;
+}
+
+.success-icon {
+  width: 90px;
+  height: 90px;
+
+  margin: auto;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  font-size: 46px;
+
+  color: white;
+
+  animation: pop 0.6s ease;
+
+  box-shadow:
+    0 10px 30px rgba(34, 197, 94, 0.35);
+}
+
+.success h2 {
+  margin-top: 20px;
+
+  font-size: 32px;
+}
+
+.success p {
+  margin-top: 10px;
+
+  font-size: 17px;
+
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 768px) {
+  .app {
+    padding: 18px;
+  }
+
+  .wizard-card {
+    padding: 25px;
+
+    border-radius: 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .circle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .success-icon {
+    width: 70px;
+    height: 70px;
+
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 10px;
+  }
+
+  .wizard-card {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .step-title h2 {
+    font-size: 20px;
+  }
+
+  .floating-group input {
+    height: 54px;
+
+    font-size: 15px;
+  }
+
+  .review-item {
+    gap: 12px;
+  }
+
+  .review-icon {
+    width: 38px;
+    height: 38px;
+
+    padding: 10px;
+  }
+}
